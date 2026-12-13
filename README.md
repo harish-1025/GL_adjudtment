@@ -1,13 +1,14 @@
 # GL Adjustment
 
 A Spring Boot console application that creates Excel pivot tables for GL balance
-and Entries Interest data.
+and Entries Interest data, then prepares the reconciliation working sheet.
 
 ## Run
 
 Place the input CSV files in `input/`. The application reads
 `input/GL_Balance.csv` and `input/Entries_Interest.csv`, then writes
-`output/gl_balance_pivot.xlsx` and `output/entries_interest_pivot.xlsx`:
+`output/gl_balance_pivot.xlsx`, `output/entries_interest_pivot.xlsx`, and
+`output/WS_06Nov.xlsx`:
 
 ```sh
 mvn spring-boot:run
@@ -24,10 +25,16 @@ The `Entries Interest Pivot` sheet has `ALT_ACCT_ID` as rows,
 values. Negative totals populate `Debit`; positive totals populate `credit`;
 zero totals populate neither.
 
+The working sheet copies `workingsheet/WS_06Nov (template).xlsx`, loads the
+generated pivot source data into `SOR` and `Entries`, and creates the `WS`
+rows for the union of policy numbers. The workbook contains VLOOKUP formulas,
+close-balance formulas, FDR debit/credit formulas, and difference formulas for
+all six balance types.
+
 Override the input and output paths with Spring command-line properties:
 
 ```sh
-mvn spring-boot:run -Dspring-boot.run.arguments="--gl.input=input/GL_Balance.csv --entries-interest.input=input/Entries_Interest.csv --pivot.output-dir=output"
+mvn spring-boot:run -Dspring-boot.run.arguments="--gl.input=input/GL_Balance.csv --entries-interest.input=input/Entries_Interest.csv --pivot.output-dir=output --working-sheet.template=workingsheet/WS_06Nov (template).xlsx"
 ```
 
 Run tests with `mvn test`.
