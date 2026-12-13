@@ -18,8 +18,15 @@ public class GlAdjustmentApplication {
     @Bean
     CommandLineRunner createGlPivots(
             GlBalancePivotService pivotService,
+            EntriesInterestPivotService entriesInterestPivotService,
             @Value("${gl.input:input/GL_Balance.csv}") String input,
+            @Value("${entries-interest.input:input/Entries_Interest.csv}") String entriesInterestInput,
             @Value("${pivot.output-dir:output}") String outputDirectory) {
-        return args -> pivotService.createExcelPivot(Path.of(input), Path.of(outputDirectory));
+        return args -> {
+            pivotService.createExcelPivot(Path.of(input), Path.of(outputDirectory));
+            entriesInterestPivotService.createExcelPivot(
+                    Path.of(entriesInterestInput),
+                    Path.of(outputDirectory));
+        };
     }
 }
