@@ -1,0 +1,25 @@
+package com.harish.gladjustment;
+
+import java.nio.file.Path;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+@SpringBootApplication
+public class GlAdjustmentApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(GlAdjustmentApplication.class, args);
+    }
+
+    @Bean
+    CommandLineRunner createGlPivots(
+            GlBalancePivotService pivotService,
+            @Value("${gl.input:GL_Balance.csv}") String input,
+            @Value("${pivot.output-dir:output}") String outputDirectory) {
+        return args -> pivotService.createExcelPivot(Path.of(input), Path.of(outputDirectory));
+    }
+}
