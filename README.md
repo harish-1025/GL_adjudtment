@@ -4,8 +4,8 @@ A Spring Boot console application that creates one Excel GL balance PivotTable.
 
 ## Run
 
-The application reads `GL_Balance.csv` from the current directory and writes
-`output/gl_balance_pivot.xlsx`:
+Place the input CSV files in `input/`. The application reads
+`input/GL_Balance.csv` and writes `output/gl_balance_pivot.xlsx`:
 
 ```sh
 mvn spring-boot:run
@@ -20,7 +20,7 @@ SQL Server row-count/completion-time lines are ignored.
 Override the input and output paths with Spring command-line properties:
 
 ```sh
-mvn spring-boot:run -Dspring-boot.run.arguments="--gl.input=/path/to/GL_Balance.csv --pivot.output-dir=/path/to/output"
+mvn spring-boot:run -Dspring-boot.run.arguments="--gl.input=input/GL_Balance.csv --pivot.output-dir=output"
 ```
 
 Run tests with `mvn test`.
